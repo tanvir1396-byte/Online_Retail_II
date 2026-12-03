@@ -1,4 +1,16 @@
 
+-- Purpose:
+-- Demonstrates a manual BigQuery MERGE (UPSERT) operation.
+--
+-- Logic:
+-- 1. Aggregate sales data by country from the Bronze table.
+-- 2. Update existing country records when a match is found.
+-- 3. Insert new country records when no match is found.
+--
+-- Note:
+-- This is a standalone SQL practice.
+-- The country_sales dbt model implements incremental MERGE
+-- as part of the dbt pipeline.
 
 MERGE INTO `online_retail.country_sales` as t
 USING (
