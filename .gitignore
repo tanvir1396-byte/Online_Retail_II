@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+raw_data/*.csv
+.env
+*.json
+profiles.yml
+target/
+dbt_packages/
+logs/
