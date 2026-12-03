@@ -4,3 +4,12 @@ target/
 dbt_packages/
 logs/
 dbt_internal_packages/
+__pycache__/
+*.pyc
+raw_data/*.csv
+.env
+*.json
+profiles.yml
+target/
+dbt_packages/
+logs/
