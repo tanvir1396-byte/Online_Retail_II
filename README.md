@@ -13,6 +13,15 @@ The pipeline loads CSV files into BigQuery, transforms raw data into a clean sta
 - SQL
 - dbt (dbt-bigquery)
 
+## Dataset
+
+- **Source:** [Online Retail II — Kaggle](https://www.kaggle.com/datasets/mathchi/online-retail-ii-data-set-from-ml-recsys)
+- Download the dataset and place the two CSV files inside the project's `raw_data` folder:
+  - `Year 2009-2010.csv`
+  - `Year 2010-2011.csv`
+
+The `raw_data` folder is created automatically by `config.py` if it does not already exist.
+
 ## Data Pipeline
 
 The project follows a simple Bronze–Silver–Gold architecture:
@@ -60,9 +69,10 @@ Cancelled invoices are excluded from sales aggregations. Return transactions wit
 
 ## How to Run
 
-1. Place the CSV files inside the `raw_data` folder.
-2. Configure the BigQuery project ID and CSV folder path in `config.py`.
-3. Create the required `file_load_tracking` table in the Bronze dataset before the first load:
+1. Download the CSV files from the Kaggle dataset linked above.
+2. Place both CSV files inside the `raw_data` folder.
+3. Configure the BigQuery project ID and CSV folder path in `config.py`.
+4. Create the required `file_load_tracking` table in the Bronze dataset before the first load:
 
    ```sql
    CREATE TABLE IF NOT EXISTS
@@ -77,20 +87,20 @@ Cancelled invoices are excluded from sales aggregations. Return transactions wit
 
    Replace `YOUR_PROJECT_ID` with your actual Google Cloud project ID.
 
-4. Install the Python dependencies:
+5. Install the Python dependencies:
 
    ```bash
    pip install -r requirements.txt
    ```
 
-5. Run the Python ingestion script:
+6. Run the Python ingestion script:
 
    ```bash
    python bronze.py
    ```
 
-6. Configure the dbt BigQuery profile in `profiles.yml`.
-7. Check the connection and run the dbt models:
+7. Configure the dbt BigQuery profile in `profiles.yml`.
+8. Check the connection and run the dbt models:
 
    ```bash
    dbt debug
