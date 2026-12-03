@@ -1,0 +1,9 @@
+
+version: 2
+
+sources:
+  - name: bronze
+    database: '{{target.database}}'
+    schema: Bronze_layer
+    tables:
+      - name: extracted_online_retail

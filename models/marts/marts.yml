@@ -1,0 +1,31 @@
+
+version: 2
+
+models:
+  - name: country_sales
+    columns:
+      - name: country
+        data_tests:
+          - not_null
+          - unique
+
+      - name: total_orders
+        data_tests:
+          - not_null
+
+
+  - name: monthly_cumulative_sales
+    columns:
+      - name: sales_month
+        data_tests:
+          - not_null
+          - unique
+
+      - name: cumulative_revenue
+        data_tests:
+          - not_null
+          
+      - name: cumulative_orders
+        data_tests:
+          - not_null
+          
