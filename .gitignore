@@ -4,9 +4,9 @@ dbt_packages/
 logs/
 dbt_internal_packages/
 __pycache__/
+config.py
 *.pyc
 raw_data/*.csv
 .env
 *.json
 profiles.yml
-
