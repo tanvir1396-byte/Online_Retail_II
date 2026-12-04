@@ -6,19 +6,19 @@ import glob
 import os
 from datetime import datetime, timezone
 
-# Find CSV files
+
 files = sorted(
     glob.glob(os.path.join(config.csv_file, '*.csv'))
 )
 
-# BigQuery configuration
+
 project_id = config.project_id
 dataset_name = config.dataset_name
 
 bronze_table = f'{dataset_name}.extracted_online_retail'
 tracking_table = f'{dataset_name}.file_load_tracking'
 
-# Check previously loaded files
+
 query = f"""
 SELECT file_name
 FROM `{project_id}.{tracking_table}`
@@ -32,15 +32,15 @@ loaded_data = pandas_gbq.read_gbq(
 
 loaded_files = set(loaded_data['file_name'])
 
-# First load or subsequent load
+
 first_load = len(loaded_files) == 0
 
-# Process files
+
 for file in files:
 
     file_name = os.path.basename(file)
 
-    # Skip previously loaded files
+    
     if file_name in loaded_files:
         print(f"Skipping: {file_name}")
         continue
@@ -48,22 +48,21 @@ for file in files:
     print(f"New file found: {file_name}")
 
     try:
-        # Read CSV
+        
         df = pd.read_csv(file, encoding='latin1')
 
-        # Clean column names
+        
         df.columns = df.columns.str.replace(
             r'[\.\s\(\)]+', '_', regex=True
         ).str.strip('_')
 
-        # First load: replace
-        # Next loads: append
+       
         if first_load:
             action = 'replace'
         else:
             action = 'append'
 
-        # Load into Bronze
+        
         pandas_gbq.to_gbq(
             df,
             project_id=project_id,
@@ -71,10 +70,10 @@ for file in files:
             if_exists=action
         )
 
-        # After first successful Bronze load
+        
         first_load = False
 
-        # Update tracking table
+    
         tracking_data = pd.DataFrame([{
             'file_name': file_name,
             'status': 'loaded',
