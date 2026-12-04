@@ -90,13 +90,24 @@ Place both CSV files inside the project's `raw_data` folder.
 
 The folder is created automatically by `config.py` if it does not already exist.
 
-### 4. Configure Google Cloud Authentication
+### 4. Create the BigQuery Datasets
+
+Before running the pipeline for the first time, create the following datasets in your selected Google Cloud project:
+
+| Dataset Name | Purpose |
+|---|---|
+| `Bronze_layer` | Stores raw data loaded by Python |
+| `online_retail` | Stores dbt staging and analytical models |
+
+Use the exact dataset names, including capitalization.
+
+### 5. Configure Google Cloud Authentication
 
 Make sure your Google Cloud authentication is configured and you have the required BigQuery permissions.
 
-### 5. Create the File Tracking Table
+### 6. Create the File Tracking Table
 
-Create the required `file_load_tracking` table in the Bronze dataset before the first load:
+Create the required `file_load_tracking` table in the `Bronze_layer` dataset before the first load:
 
 ```sql
 CREATE TABLE IF NOT EXISTS
@@ -111,23 +122,23 @@ CREATE TABLE IF NOT EXISTS
 
 Replace `YOUR_PROJECT_ID` with your actual Google Cloud project ID.
 
-### 6. Install Python Dependencies
+### 7. Install Python Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 7. Run the Python Ingestion Script
+### 8. Run the Python Ingestion Script
 
 ```bash
 python bronze.py
 ```
 
-### 8. Configure dbt
+### 9. Configure dbt
 
 Configure the BigQuery connection in `profiles.yml`.
 
-### 9. Run the dbt Pipeline
+### 10. Run the dbt Pipeline
 
 Check the connection and run the dbt models:
 
