@@ -69,48 +69,78 @@ Cancelled invoices are excluded from sales aggregations. Return transactions wit
 
 ## How to Run
 
-1. Download the CSV files from the Kaggle dataset linked above.
-2. Place both CSV files inside the `raw_data` folder.
-3. Configure the BigQuery project ID and CSV folder path in `config.py`.
-4. Create the required `file_load_tracking` table in the Bronze dataset before the first load:
+### 1. Download the Dataset
 
-   ```sql
-   CREATE TABLE IF NOT EXISTS
-   `YOUR_PROJECT_ID.Bronze_layer.file_load_tracking`
-   (
-       file_name STRING,
-       status STRING,
-       loaded_at TIMESTAMP,
-       row_count INT64
-   );
-   ```
+Download the CSV files from the Kaggle dataset linked above:
 
-   Replace `YOUR_PROJECT_ID` with your actual Google Cloud project ID.
+- `Year 2009-2010.csv`
+- `Year 2010-2011.csv`
 
-5. Install the Python dependencies:
+### 2. Configure the Project
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+Copy `config.example.py` and rename the copied file to `config.py`.
 
-6. Run the Python ingestion script:
+Open `config.py` and replace `your-gcp-project-id` with your actual Google Cloud project ID.
 
-   ```bash
-   python bronze.py
-   ```
+The CSV folder path and Bronze dataset name are already defined in the example configuration.
 
-7. Configure the dbt BigQuery profile in `profiles.yml`.
-8. Check the connection and run the dbt models:
+### 3. Prepare the Raw Data
 
-   ```bash
-   dbt debug
-   dbt run
-   dbt test
-   ```
+Place both CSV files inside the project's `raw_data` folder.
+
+The folder is created automatically by `config.py` if it does not already exist.
+
+### 4. Configure Google Cloud Authentication
+
+Make sure your Google Cloud authentication is configured and you have the required BigQuery permissions.
+
+### 5. Create the File Tracking Table
+
+Create the required `file_load_tracking` table in the Bronze dataset before the first load:
+
+```sql
+CREATE TABLE IF NOT EXISTS
+`YOUR_PROJECT_ID.Bronze_layer.file_load_tracking`
+(
+    file_name STRING,
+    status STRING,
+    loaded_at TIMESTAMP,
+    row_count INT64
+);
+```
+
+Replace `YOUR_PROJECT_ID` with your actual Google Cloud project ID.
+
+### 6. Install Python Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 7. Run the Python Ingestion Script
+
+```bash
+python bronze.py
+```
+
+### 8. Configure dbt
+
+Configure the BigQuery connection in `profiles.yml`.
+
+### 9. Run the dbt Pipeline
+
+Check the connection and run the dbt models:
+
+```bash
+dbt debug
+dbt run
+dbt test
+```
 
 ## Security
 
-- Do not commit `profiles.yml` or service account JSON credentials to GitHub.
+- Do not commit `config.py`, `profiles.yml`, or service account JSON credentials to GitHub.
+- Use `config.example.py` as the configuration template.
 - Keep raw CSV files and other sensitive local files out of version control.
 
 ## Project Goal
